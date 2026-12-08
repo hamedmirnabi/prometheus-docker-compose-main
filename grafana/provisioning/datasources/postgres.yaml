@@ -1,0 +1,21 @@
+apiVersion: 1
+
+datasources:
+  - name: PostgreSQL-SampleDB
+    uid: postgres_sample_db
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: admin
+    isDefault: false
+    editable: true
+    secureJsonData:
+      password: admin123
+    jsonData:
+      database: sample_db
+      sslmode: disable
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+      postgresVersion: 1600
+      timescaledb: false
